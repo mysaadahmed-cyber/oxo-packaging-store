@@ -101,12 +101,22 @@ export async function getPublishedProducts(limit?: number) {
   return limit ? base.limit(limit) : base;
 }
 
-export async function getFeaturedProducts(limit = 6) {
+export async function getFeaturedProducts(limit = 20) {
   await ensureDatabaseReady();
   return db
     .select()
     .from(products)
     .where(and(eq(products.status, "PUBLISHED"), eq(products.featured, true)))
+    .orderBy(asc(products.id))
+    .limit(limit);
+}
+
+export async function getTrendingProducts(limit = 8) {
+  await ensureDatabaseReady();
+  return db
+    .select()
+    .from(products)
+    .where(and(eq(products.status, "PUBLISHED"), eq(products.featured, false)))
     .orderBy(asc(products.id))
     .limit(limit);
 }

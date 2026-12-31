@@ -17,6 +17,7 @@ export default async function StorefrontLayout({
         brandName={settings.brandName}
         logoUrl={settings.logoUrl}
         phone={settings.phone}
+        email={settings.email}
         announcementText={settings.announcementText}
         industries={industries}
         boxStyles={boxStyles}

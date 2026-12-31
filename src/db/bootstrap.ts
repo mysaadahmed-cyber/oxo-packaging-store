@@ -188,20 +188,20 @@ async function runBootstrap(): Promise<void> {
   if (existingSettings.length === 0) {
     await db.insert(siteSettings).values({
       id: 1,
-      brandName: "Packagingever",
-      tagline: "Custom Printed Packaging & Wholesale Boxes for USA & Canada",
+      brandName: "OXO Packaging Studio",
+      tagline: "Custom Packaging Your Customers Will Love — Low Minimums, Free Design Support & Fast Turnaround",
       domain: process.env.SITE_URL || "https://packagingever.com",
       phone: "+1 (800) 555-0194",
       whatsapp: "+18005550194",
-      email: "quotes@packagingever.com",
-      usAddress: "North America Fulfillment Hub — Chicago, IL, USA",
+      email: "sales@packagingever.com",
+      usAddress: "Head Office: Dallas / Addison, TX — USA Fulfillment Hub",
       caAddress: "Canada Distribution Center — Mississauga, ON, Canada",
       defaultCurrency: "USD",
       cadRate: "1.3800",
       announcementText:
-        "Free Shipping Across USA & Canada • No Die or Plate Charges • Low MOQ from 100 Boxes",
-      turnaroundText: "6–10 Business Days",
-      minOrderText: "Starting at 100 Units",
+        "Free Shipping Across USA & Canada • No Die & Plate Charges • Starting From 50 Boxes • Free 3D Mockup",
+      turnaroundText: "8–12 Business Days",
+      minOrderText: "Starting From 50 Boxes",
       logoUrl: "",
       ogImageUrl: "/images/hero-packaging.jpg",
       socialLinks: {

@@ -48,7 +48,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${fraunces.variable}`}>
-      <body className="min-h-screen bg-[#FAFAF8] text-[#181A18] antialiased">
+      <body className="min-h-screen bg-white text-[#141C2B] antialiased">
         {settings && (
           <>
             <JsonLd data={buildOrganizationJsonLd(settings)} />

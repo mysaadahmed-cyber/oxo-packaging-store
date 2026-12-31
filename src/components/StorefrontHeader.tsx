@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   Box,
   ChevronDown,
+  Mail,
   Menu,
   PackageSearch,
   Phone,
@@ -27,6 +28,7 @@ interface HeaderProps {
   brandName: string;
   logoUrl: string;
   phone: string;
+  email?: string;
   announcementText: string;
   industries: NavCategory[];
   boxStyles: NavCategory[];
@@ -37,6 +39,7 @@ export function StorefrontHeader({
   brandName,
   logoUrl,
   phone,
+  email = "sales@packagingever.com",
   announcementText,
   industries,
   boxStyles,
@@ -45,7 +48,7 @@ export function StorefrontHeader({
   const { currency, setCurrency } = useCurrency();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<"industry" | "style" | "material" | null>(null);
+  const [openMenu, setOpenMenu] = useState<"industry" | "material" | "style" | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -57,24 +60,37 @@ export function StorefrontHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E6E3DC] bg-white/95 backdrop-blur-md">
-      {/* Top North America Announcement & Currency Strip */}
-      <div className="bg-[#0F2922] text-[#F5EFE6]">
+    <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white shadow-xs">
+      {/* OXO-Style Top Contact & Currency Strip */}
+      <div className="bg-[#141C2B] text-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
-          <p className="font-medium tracking-wide">{announcementText}</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href={`tel:${phone.replace(/[^+\d]/g, "")}`}
-              className="hidden items-center gap-1.5 text-[#E5DCCD] transition hover:text-white md:inline-flex"
+              className="inline-flex items-center gap-1.5 font-medium text-white hover:text-teal-300"
             >
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[#14B8A6]" aria-hidden="true" />
               <span>{phone}</span>
             </a>
+            <span className="hidden text-slate-500 sm:inline">|</span>
+            <a
+              href={`mailto:${email}`}
+              className="hidden items-center gap-1.5 text-slate-200 hover:text-white sm:inline-flex"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#14B8A6]" aria-hidden="true" />
+              <span>{email}</span>
+            </a>
+            <span className="hidden text-slate-400 xl:inline">
+              &bull; {announcementText}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3.5">
             <Link
               href="/track-order"
-              className="inline-flex items-center gap-1 text-[#E5DCCD] transition hover:text-white"
+              className="inline-flex items-center gap-1 text-slate-200 transition hover:text-white"
             >
-              <PackageSearch className="h-3.5 w-3.5" aria-hidden="true" />
+              <PackageSearch className="h-3.5 w-3.5 text-[#14B8A6]" aria-hidden="true" />
               <span>Track Order</span>
             </Link>
             <div
@@ -88,8 +104,8 @@ export function StorefrontHeader({
                 aria-pressed={currency === "USD"}
                 className={`rounded px-2 py-0.5 text-[11px] font-semibold transition ${
                   currency === "USD"
-                    ? "bg-[#C87A2B] text-white"
-                    : "text-[#E5DCCD] hover:text-white"
+                    ? "bg-[#0D9488] text-white"
+                    : "text-slate-200 hover:text-white"
                 }`}
               >
                 US $ USD
@@ -100,8 +116,8 @@ export function StorefrontHeader({
                 aria-pressed={currency === "CAD"}
                 className={`rounded px-2 py-0.5 text-[11px] font-semibold transition ${
                   currency === "CAD"
-                    ? "bg-[#C87A2B] text-white"
-                    : "text-[#E5DCCD] hover:text-white"
+                    ? "bg-[#0D9488] text-white"
+                    : "text-slate-200 hover:text-white"
                 }`}
               >
                 CA $ CAD
@@ -112,8 +128,8 @@ export function StorefrontHeader({
       </div>
 
       {/* Main Navigation Row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
           {logoUrl ? (
             <img
               src={logoUrl}
@@ -121,123 +137,122 @@ export function StorefrontHeader({
               className="h-9 w-auto object-contain"
             />
           ) : (
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F2922] text-[#F5EFE6]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0D9488] text-white shadow-xs">
               <Box className="h-5 w-5" aria-hidden="true" />
             </span>
           )}
-          <span className="font-display text-xl font-semibold tracking-tight text-[#0F2922]">
+          <span className="font-display text-lg font-extrabold tracking-tight text-[#141C2B] sm:text-xl">
             {brandName}
           </span>
         </Link>
 
-        {/* Desktop Mega Menu */}
+        {/* Desktop OXO Mega-Menu */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 lg:flex"
           onMouseLeave={() => setOpenMenu(null)}
         >
+          <Link
+            href="/"
+            className="rounded-md px-2.5 py-2 text-sm font-semibold text-[#141C2B] transition hover:text-[#0D9488]"
+          >
+            Home
+          </Link>
+
+          {/* 34 Industries 4-Column Mega-Menu */}
           <div className="relative" onMouseEnter={() => setOpenMenu("industry")}>
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === "industry" ? null : "industry")}
               aria-expanded={openMenu === "industry"}
-              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-[#181A18] transition hover:bg-[#F5EFE6] hover:text-[#0F2922]"
+              className="inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-semibold text-[#141C2B] transition hover:text-[#0D9488]"
             >
               Boxes by Industry
-              <ChevronDown className="h-4 w-4 text-[#6B706B]" aria-hidden="true" />
+              <ChevronDown className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </button>
             {openMenu === "industry" && (
-              <div className="absolute left-0 top-full w-[580px] pt-2">
-                <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#E6E3DC] bg-white p-4 shadow-xl">
-                  {industries.map((cat) => (
+              <div className="absolute -left-24 top-full w-[780px] pt-2">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xl">
+                  <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">
+                      All {industries.length} Industries — Custom Wholesale Packaging
+                    </p>
                     <Link
-                      key={cat.id}
-                      href={`/boxes-by-industry/${cat.slug}`}
+                      href="/quote"
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-[#FAFAF8]"
+                      className="text-xs font-semibold text-[#EA580C] hover:underline"
                     >
-                      <img
-                        src={cat.heroImageUrl}
-                        alt=""
-                        fetchPriority="low"
-                        className="h-11 w-14 shrink-0 rounded-md object-cover"
-                      />
-                      <div>
-                        <p className="text-sm font-semibold text-[#0F2922]">{cat.name}</p>
-                        <p className="line-clamp-1 text-xs text-[#525753]">
-                          {cat.shortDescription}
-                        </p>
-                      </div>
+                      Custom Industry? Request Quote &rarr;
                     </Link>
-                  ))}
+                  </div>
+                  <div className="grid grid-cols-4 gap-x-3 gap-y-1">
+                    {industries.map((cat) => (
+                      <Link
+                        key={cat.id}
+                        href={`/boxes-by-industry/${cat.slug}`}
+                        onClick={() => setOpenMenu(null)}
+                        className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-teal-50 hover:text-[#0D9488]"
+                      >
+                        {cat.name}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
           </div>
 
-          <div className="relative" onMouseEnter={() => setOpenMenu("style")}>
-            <button
-              type="button"
-              onClick={() => setOpenMenu(openMenu === "style" ? null : "style")}
-              aria-expanded={openMenu === "style"}
-              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-[#181A18] transition hover:bg-[#F5EFE6] hover:text-[#0F2922]"
-            >
-              Boxes by Style
-              <ChevronDown className="h-4 w-4 text-[#6B706B]" aria-hidden="true" />
-            </button>
-            {openMenu === "style" && (
-              <div className="absolute left-0 top-full w-[580px] pt-2">
-                <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#E6E3DC] bg-white p-4 shadow-xl">
-                  {boxStyles.map((cat) => (
-                    <Link
-                      key={cat.id}
-                      href={`/boxes-by-style/${cat.slug}`}
-                      onClick={() => setOpenMenu(null)}
-                      className="flex items-start gap-3 rounded-lg p-2.5 transition hover:bg-[#FAFAF8]"
-                    >
-                      <img
-                        src={cat.heroImageUrl}
-                        alt=""
-                        fetchPriority="low"
-                        className="h-11 w-14 shrink-0 rounded-md object-cover"
-                      />
-                      <div>
-                        <p className="text-sm font-semibold text-[#0F2922]">{cat.name}</p>
-                        <p className="line-clamp-1 text-xs text-[#525753]">
-                          {cat.shortDescription}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
+          {/* 8 Materials Dropdown */}
           <div className="relative" onMouseEnter={() => setOpenMenu("material")}>
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === "material" ? null : "material")}
               aria-expanded={openMenu === "material"}
-              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-[#181A18] transition hover:bg-[#F5EFE6] hover:text-[#0F2922]"
+              className="inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-semibold text-[#141C2B] transition hover:text-[#0D9488]"
             >
-              Materials
-              <ChevronDown className="h-4 w-4 text-[#6B706B]" aria-hidden="true" />
+              Boxes by Material
+              <ChevronDown className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </button>
             {openMenu === "material" && (
-              <div className="absolute left-0 top-full w-[340px] pt-2">
-                <div className="space-y-1 rounded-xl border border-[#E6E3DC] bg-white p-3 shadow-xl">
+              <div className="absolute left-0 top-full w-[440px] pt-2">
+                <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-2xl">
                   {materials.map((cat) => (
                     <Link
                       key={cat.id}
                       href={`/materials/${cat.slug}`}
                       onClick={() => setOpenMenu(null)}
-                      className="block rounded-lg px-3 py-2 transition hover:bg-[#FAFAF8]"
+                      className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-teal-50 hover:text-[#0D9488]"
                     >
-                      <p className="text-sm font-semibold text-[#0F2922]">{cat.name}</p>
-                      <p className="line-clamp-1 text-xs text-[#525753]">
-                        {cat.shortDescription}
-                      </p>
+                      {cat.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 16 Styles Mega-Menu */}
+          <div className="relative" onMouseEnter={() => setOpenMenu("style")}>
+            <button
+              type="button"
+              onClick={() => setOpenMenu(openMenu === "style" ? null : "style")}
+              aria-expanded={openMenu === "style"}
+              className="inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-semibold text-[#141C2B] transition hover:text-[#0D9488]"
+            >
+              Boxes by Style
+              <ChevronDown className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+            {openMenu === "style" && (
+              <div className="absolute -left-20 top-full w-[560px] pt-2">
+                <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-2xl sm:grid-cols-3">
+                  {boxStyles.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      href={`/boxes-by-style/${cat.slug}`}
+                      onClick={() => setOpenMenu(null)}
+                      className="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-teal-50 hover:text-[#0D9488]"
+                    >
+                      {cat.name}
                     </Link>
                   ))}
                 </div>
@@ -246,16 +261,23 @@ export function StorefrontHeader({
           </div>
 
           <Link
-            href="/blog"
-            className="rounded-md px-3 py-2 text-sm font-medium text-[#181A18] transition hover:bg-[#F5EFE6] hover:text-[#0F2922]"
+            href="/portfolio"
+            className="rounded-md px-2.5 py-2 text-sm font-semibold text-[#141C2B] transition hover:text-[#0D9488]"
           >
-            Packaging Guides
+            Portfolio
+          </Link>
+
+          <Link
+            href="/blog"
+            className="rounded-md px-2.5 py-2 text-sm font-semibold text-[#141C2B] transition hover:text-[#0D9488]"
+          >
+            Blog
           </Link>
         </nav>
 
         {/* Search & Primary Quote CTA */}
-        <div className="flex items-center gap-2.5">
-          <search className="hidden md:block">
+        <div className="flex items-center gap-2">
+          <search className="hidden xl:block">
             <form onSubmit={handleSearchSubmit} className="relative">
               <label htmlFor="header-search" className="visually-hidden">
                 Search custom boxes
@@ -266,14 +288,14 @@ export function StorefrontHeader({
                 name="q"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search mailers, rigid, serum..."
+                placeholder="Search boxes, mylar, rigid..."
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                className="w-48 rounded-lg border border-[#D9D5CC] bg-[#FAFAF8] py-2 pl-9 pr-3 text-sm text-[#181A18] placeholder:text-[#767A76] focus:border-[#0F2922] focus:bg-white lg:w-56"
+                className="w-48 rounded-lg border border-slate-300 bg-[#F8FAFC] py-2 pl-9 pr-3 text-xs text-[#141C2B] placeholder:text-slate-400 focus:border-[#0D9488] focus:bg-white"
               />
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B706B]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
               />
             </form>
@@ -281,9 +303,9 @@ export function StorefrontHeader({
 
           <Link
             href="/quote"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#B86B26] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9A571C]"
+            className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#EA580C] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-sm transition hover:bg-[#C2410C] sm:text-sm"
           >
-            Get Custom Quote
+            Get Quote
           </Link>
 
           <button
@@ -291,7 +313,7 @@ export function StorefrontHeader({
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E6E3DC] text-[#0F2922] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-[#141C2B] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -300,7 +322,7 @@ export function StorefrontHeader({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E6E3DC] bg-white px-4 py-5 lg:hidden">
+        <div className="max-h-[80vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-5 lg:hidden">
           <search className="mb-4 block">
             <form onSubmit={handleSearchSubmit} className="flex gap-2">
               <label htmlFor="mobile-search" className="visually-hidden">
@@ -312,30 +334,30 @@ export function StorefrontHeader({
                 name="q"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search boxes, styles, materials..."
-                className="flex-1 rounded-lg border border-[#D9D5CC] px-3 py-2.5 text-sm"
+                placeholder="Search boxes, mylar, rigid..."
+                className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#0F2922] px-4 py-2.5 text-sm font-semibold text-white"
+                className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-semibold text-white"
               >
                 Search
               </button>
             </form>
           </search>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div>
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#6B706B]">
-                Boxes by Industry
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0D9488]">
+                Boxes by Industry ({industries.length})
               </p>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-1">
                 {industries.map((cat) => (
                   <Link
                     key={cat.id}
                     href={`/boxes-by-industry/${cat.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-md px-2.5 py-2 text-sm text-[#181A18] hover:bg-[#F5EFE6]"
+                    className="rounded px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-teal-50"
                   >
                     {cat.name}
                   </Link>
@@ -344,16 +366,16 @@ export function StorefrontHeader({
             </div>
 
             <div>
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#6B706B]">
-                Boxes by Style
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0D9488]">
+                Boxes by Material ({materials.length})
               </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {boxStyles.map((cat) => (
+              <div className="grid grid-cols-2 gap-1">
+                {materials.map((cat) => (
                   <Link
                     key={cat.id}
-                    href={`/boxes-by-style/${cat.slug}`}
+                    href={`/materials/${cat.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-md px-2.5 py-2 text-sm text-[#181A18] hover:bg-[#F5EFE6]"
+                    className="rounded px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-teal-50"
                   >
                     {cat.name}
                   </Link>
@@ -361,20 +383,33 @@ export function StorefrontHeader({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 border-t border-[#E6E3DC] pt-3">
-              <Link
-                href="/blog"
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-[#0F2922]"
-              >
-                Packaging Guides
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0D9488]">
+                Boxes by Style ({boxStyles.length})
+              </p>
+              <div className="grid grid-cols-2 gap-1">
+                {boxStyles.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    href={`/boxes-by-style/${cat.slug}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-teal-50"
+                  >
+                    {cat.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-4 border-t border-slate-200 pt-3 text-sm font-semibold text-[#141C2B]">
+              <Link href="/portfolio" onClick={() => setMobileOpen(false)}>
+                Portfolio
               </Link>
-              <Link
-                href="/track-order"
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-[#0F2922]"
-              >
-                Track Quote / Order
+              <Link href="/blog" onClick={() => setMobileOpen(false)}>
+                Blog
+              </Link>
+              <Link href="/track-order" onClick={() => setMobileOpen(false)}>
+                Track Order
               </Link>
             </div>
           </div>

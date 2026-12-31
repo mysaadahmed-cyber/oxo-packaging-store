@@ -21,40 +21,40 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E6E3DC] bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[#C7BFA9] hover:shadow-md">
-      <Link href={`/products/${product.slug}`} className="block overflow-hidden bg-[#F5EFE6]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[#0D9488] hover:shadow-lg">
+      <Link href={`/products/${product.slug}`} className="block overflow-hidden bg-[#F5F7FA]">
         <img
           src={hero.url}
           alt={hero.alt || product.name}
           loading="lazy"
           width={640}
           height={480}
-          className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+          className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.04]"
         />
       </Link>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#8F4F16]">
-          <span>MOQ {product.minOrderQty}</span>
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+          <span>From {product.minOrderQty} Boxes</span>
           <span aria-hidden="true">&bull;</span>
-          <span>{product.turnaroundDays}</span>
+          <span className="text-slate-500">{product.turnaroundDays}</span>
         </div>
-        <h3 className="font-display text-lg font-semibold leading-snug text-[#0F2922]">
-          <Link href={`/products/${product.slug}`} className="hover:text-[#B86B26]">
+        <h3 className="font-display text-base font-bold leading-snug text-[#141C2B] sm:text-lg">
+          <Link href={`/products/${product.slug}`} className="hover:text-[#0D9488]">
             {product.name}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-2 flex-1 text-sm text-[#525753]">
+        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
           {product.shortDescription}
         </p>
-        <div className="mt-4 flex items-center justify-between border-t border-[#F0EDE7] pt-3.5 text-xs font-semibold">
+        <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold">
           <Link
             href={`/products/${product.slug}`}
-            className="inline-flex items-center gap-1 text-[#0F2922] transition group-hover:text-[#B86B26]"
+            className="inline-flex items-center gap-1 text-[#0D9488] transition group-hover:text-[#EA580C]"
           >
-            <span>Configure Custom Size</span>
+            <span>Get Custom Quote</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-          <span className="text-[#6B706B]">Custom Quote</span>
+          <span className="text-[11px] font-semibold text-slate-400">Free Shipping</span>
         </div>
       </div>
     </article>
